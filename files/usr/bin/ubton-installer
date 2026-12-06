@@ -1,0 +1,33 @@
+#!/bin/sh
+# Ubton installer launcher.
+# Calamares needs root; the live session uses pkexec, which is backed by the
+# polkit agent that ubton-desktop starts (lxpolkit).
+set -eu
+
+if [ ! -e /etc/ubton/live ]; then
+    if command -v yad >/dev/null 2>&1; then
+        yad --center --width=460 --title="Ubton Installer" \
+            --window-icon=ubton-logo --image=ubton-logo --image-on-top \
+            --text="Ubton OS is already installed on this computer.
+
+To reinstall, start the live ISO and choose Install Ubton from there." \
+            --button="Close:0" || true
+    else
+        echo "Ubton OS is already installed." >&2
+    fi
+    exit 0
+fi
+
+if [ "$(id -u)" -eq 0 ]; then
+    exec calamares "$@"
+fi
+
+if command -v pkexec >/dev/null 2>&1; then
+    exec pkexec env \
+        DISPLAY="${DISPLAY:-:0}" \
+        XAUTHORITY="${XAUTHORITY:-$HOME/.Xauthority}" \
+        LANG="${LANG:-C.UTF-8}" \
+        calamares "$@"
+fi
+
+exec calamares "$@"

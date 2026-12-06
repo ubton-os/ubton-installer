@@ -1,0 +1,11 @@
+/debian/.debhelper/
+/debian/ubton-installer/
+/debian/files
+/debian/debhelper-build-stamp
+/debian/*.substvars
+/debian/*.debhelper.log
+/*.deb
+/*.buildinfo
+/*.changes
+/*.dsc
+/*.tar.*

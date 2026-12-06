@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Install Ubton
+GenericName=Install Ubton OS
+Comment=Install Ubton OS on this computer
+Exec=ubton-installer
+TryExec=ubton-installer
+Icon=ubton-install
+Terminal=false
+Categories=System;
+Keywords=install;ubton;calamares;setup;
+StartupNotify=true

@@ -1,0 +1,40 @@
+---
+# Ubton OS Calamares branding.
+componentName: ubton
+
+welcomeStyleCalamares: false
+welcomeExpandingLogo: true
+
+windowExpanding: normal
+windowSize: 900px,600px
+windowPlacement: center
+
+sidebar: widget
+navigation: widget
+
+strings:
+    productName:         Ubton OS
+    shortProductName:    Ubton
+    version:             1.0.0
+    shortVersion:        1.0
+    versionedName:       Ubton OS 1.0.0 "Feather"
+    shortVersionedName:  Ubton 1.0
+    bootloaderEntryName: Ubton OS
+    productUrl:          https://github.com/ubton-os
+    supportUrl:          https://github.com/ubton-os/ubton/issues
+    releaseNotesUrl:     https://github.com/ubton-os/ubton/releases
+    knownIssuesUrl:      https://github.com/ubton-os/ubton/issues
+    donationUrl:         ""
+
+images:
+    productLogo:         logo.png
+    productIcon:         icon.png
+    productWelcome:      logo.png
+
+style:
+    sidebarBackground:          "#10231f"
+    sidebarText:                "#f4efe6"
+    sidebarTextSelect:          "#ffffff"
+    sidebarBackgroundSelect:    "#0f8b78"
+    sidebarTextHighlight:       "#ffffff"
+    sidebarBackgroundHighlight: "#0f8b78"

@@ -1,0 +1,21 @@
+Source: ubton-installer
+Section: admin
+Priority: optional
+Maintainer: Ubton OS Developers <jigneshshukla212@gmail.com>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.6.2
+Homepage: https://github.com/ubton-os/ubton-installer
+Rules-Requires-Root: no
+
+Package: ubton-installer
+Architecture: all
+Depends: ${misc:Depends},
+ calamares (>= 3.3),
+ pkexec | policykit-1,
+ yad
+Recommends: ubuntu-drivers-common, parted, rsync
+Description: Ubton OS installer
+ Calamares configuration and branding for Ubton OS: the module sequence,
+ partition, user, bootloader, Plymouth and initramfs settings, the Ubton
+ colours and logo, and a launcher that refuses to run outside a live
+ session. The post-install cleanup lives in ubton-tweaks.
