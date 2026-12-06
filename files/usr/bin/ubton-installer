@@ -1,7 +1,7 @@
 #!/bin/sh
 # Ubton installer launcher.
-# Calamares needs root; the live session uses pkexec, which is backed by the
-# polkit agent that ubton-desktop starts (lxpolkit).
+# Calamares must run as root. The live session grants the live user
+# passwordless sudo for Calamares; pkexec is the fallback.
 set -eu
 
 if [ ! -e /etc/ubton/live ]; then
@@ -20,6 +20,11 @@ fi
 
 if [ "$(id -u)" -eq 0 ]; then
     exec calamares "$@"
+fi
+
+# Live session: the live user has NOPASSWD for calamares.
+if command -v sudo >/dev/null 2>&1 && sudo -n true 2>/dev/null; then
+    exec sudo -n calamares "$@"
 fi
 
 if command -v pkexec >/dev/null 2>&1; then
